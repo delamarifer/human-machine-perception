@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assignments &amp; Projects · Visual Perception</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="What to do, where to find the materials, and how to submit: assignments, homework and the final project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/site.css">
+<script src="site/course.js" defer></script>
+<script src="site/components.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-render="nav" data-active="assignments"></div>
+
+<header class="pagehead"><div class="wrap">
+  <h1>Assignments &amp; Projects</h1>
+  <p class="lead">What you hand in, when it was due, and where to submit it. Open an item for its instructions and links.</p>
+  <div class="tools"><a class="rlink" href="#assignments">Assignments</a><a class="rlink" href="#projects">Final Project</a><a class="rlink" href="#homework">Homework &amp; Labs</a></div>
+</div></header>
+<main id="main" class="wrap">
+  <section class="section" id="assignments" aria-labelledby="as-h">
+    <div class="section-head"><h2 id="as-h">Assignments</h2><p>Two graded assignments, 15% each.</p></div>
+    <ul class="sub-list" data-render="gradedAssignments"></ul>
+  </section>
+  <section class="section" id="projects" aria-labelledby="pr-h">
+    <div class="section-head"><h2 id="pr-h">Final Project</h2><a class="more" href="templates.html">Project templates →</a></div>
+    <div data-render="projectBrief"></div>
+    <h3 class="label" id="project-steps">Steps, in order</h3>
+    <ol class="sub-list steps-list" data-render="projectSteps"></ol>
+  </section>
+  <section class="section" id="homework" aria-labelledby="hw-h">
+    <div class="section-head"><h2 id="hw-h">Homework &amp; Labs</h2><p>By day. Each links to that day's materials on the Schedule.</p></div>
+    <ul class="sub-list" data-render="homework"></ul>
+  </section>
+</main>
+<script>
+  /* Older links into this page: send them to the section that now holds that content. */
+  (function () {
+    var to = { '#upcoming': '#homework', '#past': '#homework', '#forms': '#homework', '#project-docs': '#projects' }[location.hash];
+    if (to) document.addEventListener('DOMContentLoaded', function () { location.replace(to); });
+  })();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <p>Visual Perception · Fernanda de la Torre · Shreya Pandit</p>
+  <p><a href="https://discord.gg/2kN726ZZ6">Class Discord</a> · <a href="https://forms.gle/Js3vcF7hgkhXQELt5">Anonymous feedback</a></p>
+</div></footer>
+<noscript><p class="wrap">This page needs JavaScript to list the course materials. The <a href="syllabus.html">syllabus</a> and <a href="readings.html">readings</a> work without it.</p></noscript>
+<script>document.addEventListener('DOMContentLoaded', () => Site.render());</script>
+</body>
+</html>
